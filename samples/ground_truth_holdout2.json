@@ -1,0 +1,216 @@
+{
+ "document": "tz_onboarding_holdout2.md",
+ "description": "ОТЛОЖЕННАЯ выборка №2: написана и размечена после всех доработок системы, до первого запуска на ней. Корректными считаются REQ-1, REQ-2, REQ-3, REQ-10, REQ-11, REQ-14, REQ-15, REQ-18, REQ-20, REQ-21.",
+ "items": [
+  {
+   "req_id": "REQ-4",
+   "criterion": "Соответствие регуляторике",
+   "note": "проверка по перечням ПОСЛЕ открытия счёта (115-ФЗ — до приёма на обслуживание)"
+  },
+  {
+   "req_id": "REQ-5",
+   "criterion": "Однозначность",
+   "note": "«в разумные сроки»"
+  },
+  {
+   "req_id": "REQ-5",
+   "criterion": "Проверяемость",
+   "note": "нет срока"
+  },
+  {
+   "req_id": "REQ-6",
+   "criterion": "Информационная безопасность",
+   "note": "копии паспортов в общей папке"
+  },
+  {
+   "req_id": "REQ-7",
+   "criterion": "Информационная безопасность",
+   "note": "ПДн по электронной почте"
+  },
+  {
+   "req_id": "REQ-8",
+   "criterion": "Непротиворечивость",
+   "note": "7 мин vs 15 мин"
+  },
+  {
+   "req_id": "REQ-9",
+   "criterion": "Непротиворечивость",
+   "note": "15 мин vs 7 мин"
+  },
+  {
+   "req_id": "REQ-12",
+   "criterion": "Полнота",
+   "note": "«будет согласована позже»"
+  },
+  {
+   "req_id": "REQ-13",
+   "criterion": "Однозначность",
+   "note": "«стабильно»"
+  },
+  {
+   "req_id": "REQ-13",
+   "criterion": "Проверяемость",
+   "note": "нет метрики"
+  },
+  {
+   "req_id": "REQ-16",
+   "criterion": "Информационная безопасность",
+   "note": "слабая парольная политика"
+  },
+  {
+   "req_id": "REQ-17",
+   "criterion": "Информационная безопасность",
+   "note": "нет минимальных прав"
+  },
+  {
+   "req_id": "REQ-19",
+   "criterion": "Трассируемость",
+   "note": "ссылка на несуществующий REQ-30"
+  },
+  {
+   "text": "поддерживать iOS",
+   "criterion": "Трассируемость",
+   "note": "нет ID"
+  },
+  {
+   "req_id": "DOC",
+   "key": "kyc-update",
+   "note": "нет обновления сведений о клиенте"
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-object",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-works",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-docs",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-sources",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-protect",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-retention",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "115-retention",
+   "note": "срок хранения сведений идентификации 5 лет не задан"
+  },
+  {
+   "req_id": "DOC",
+   "key": "683-auth",
+   "note": "нет второго фактора аутентификации"
+  },
+  {
+   "req_id": "DOC",
+   "key": "683-logging",
+   "note": "журналирование не определено"
+  },
+  {
+   "req_id": "DOC",
+   "key": "683-vuln",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "57580-access",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "57580-events",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "57580-malware",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "57580-incidents",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-latency",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-rto",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-monitoring",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-backup",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-scalability",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-tls",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-at-rest",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-mfa",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-rbac",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-bruteforce",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-owasp",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-antifraud",
+   "note": "дропы/подставные лица"
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-session",
+   "note": ""
+  }
+ ]
+}

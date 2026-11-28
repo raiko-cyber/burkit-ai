@@ -1,0 +1,5 @@
+# Ядро работает на стандартной библиотеке Python 3.10+.
+# Опционально (LLM-режим, достаточно одного провайдера):
+google-genai>=1.0   # Gemini API — есть бесплатный уровень (ключ: https://aistudio.google.com/apikey)
+anthropic>=0.70     # Claude API — платный
+pypdf>=4.0          # чтение ТЗ в PDF

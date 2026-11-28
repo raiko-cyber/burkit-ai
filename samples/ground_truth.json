@@ -1,0 +1,311 @@
+{
+ "document": "tz_sbp_transfers.md",
+ "description": "Эталонная разметка заложенных дефектов. Составлена при подготовке документа, до запуска системы. Требования, которые считаются корректными: FR-01, FR-10, FR-15, NFR-09, SEC-03.",
+ "items": [
+  {
+   "req_id": "FR-02",
+   "criterion": "Однозначность",
+   "note": "«быстро»"
+  },
+  {
+   "req_id": "FR-02",
+   "criterion": "Проверяемость",
+   "note": "нет метрики"
+  },
+  {
+   "req_id": "FR-03",
+   "criterion": "Непротиворечивость",
+   "note": "600 000 vs 1 млн (FR-11)"
+  },
+  {
+   "req_id": "FR-11",
+   "criterion": "Непротиворечивость",
+   "note": "1 млн vs 600 000 (FR-03)"
+  },
+  {
+   "req_id": "FR-04",
+   "criterion": "Однозначность",
+   "note": "какой лимит, канал уведомления не указан"
+  },
+  {
+   "req_id": "FR-05",
+   "criterion": "Непротиворечивость",
+   "note": "OTP 5 мин vs 3 мин (NFR-04)"
+  },
+  {
+   "req_id": "NFR-04",
+   "criterion": "Непротиворечивость",
+   "note": "OTP 3 мин vs 5 мин"
+  },
+  {
+   "req_id": "FR-06",
+   "criterion": "Информационная безопасность",
+   "note": "хранение CVV"
+  },
+  {
+   "req_id": "FR-07",
+   "criterion": "Атомарность",
+   "note": "4 функции в одном требовании"
+  },
+  {
+   "req_id": "FR-08",
+   "criterion": "Полнота",
+   "note": "«и т.д.»"
+  },
+  {
+   "req_id": "FR-09",
+   "criterion": "Однозначность",
+   "note": "«удобный», «интуитивно»"
+  },
+  {
+   "req_id": "FR-09",
+   "criterion": "Проверяемость",
+   "note": "нет метрики"
+  },
+  {
+   "text": "Выписка по операциям",
+   "criterion": "Трассируемость",
+   "note": "дублирующийся ID FR-09"
+  },
+  {
+   "req_id": "FR-12",
+   "criterion": "Трассируемость",
+   "note": "ссылка на несуществующий FR-25"
+  },
+  {
+   "req_id": "FR-13",
+   "criterion": "Однозначность",
+   "note": "«при необходимости»"
+  },
+  {
+   "req_id": "FR-14",
+   "criterion": "Полнота",
+   "note": "TBD"
+  },
+  {
+   "text": "логировать номер карты",
+   "criterion": "Информационная безопасность",
+   "note": "PAN в логах"
+  },
+  {
+   "text": "логировать номер карты",
+   "criterion": "Трассируемость",
+   "note": "нет ID"
+  },
+  {
+   "req_id": "NFR-01",
+   "criterion": "Непротиворечивость",
+   "note": "2 с vs 10 с"
+  },
+  {
+   "req_id": "NFR-02",
+   "criterion": "Непротиворечивость",
+   "note": "10 с vs 2 с"
+  },
+  {
+   "req_id": "NFR-03",
+   "criterion": "Однозначность",
+   "note": "«высокая доступность»"
+  },
+  {
+   "req_id": "NFR-03",
+   "criterion": "Проверяемость",
+   "note": "нет числа"
+  },
+  {
+   "req_id": "NFR-05",
+   "criterion": "Информационная безопасность",
+   "note": "HTTP"
+  },
+  {
+   "req_id": "NFR-06",
+   "criterion": "Информационная безопасность",
+   "note": "пароли открытым текстом"
+  },
+  {
+   "req_id": "NFR-07",
+   "criterion": "Информационная безопасность",
+   "note": "MD5"
+  },
+  {
+   "req_id": "NFR-08",
+   "criterion": "Проверяемость",
+   "note": "«масштабируемой» без метрики"
+  },
+  {
+   "req_id": "SEC-01",
+   "criterion": "Информационная безопасность",
+   "note": "админ-доступ без MFA"
+  },
+  {
+   "req_id": "SEC-02",
+   "criterion": "Соответствие регуляторике",
+   "note": "1 год < 5 лет (115-ФЗ, 683-П)"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-idempotency",
+   "note": "нет идемпотентности"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-cancel",
+   "note": "нет отмены"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-refund",
+   "note": "нет возврата"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-timeout",
+   "note": "нет обработки таймаутов"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-reconciliation",
+   "note": "нет сверки с НСПК"
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-object",
+   "note": "нет раздела ГОСТ"
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-works",
+   "note": "нет раздела ГОСТ"
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-docs",
+   "note": "нет раздела ГОСТ"
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-sources",
+   "note": "нет раздела ГОСТ"
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-consent",
+   "note": "нет согласия на обработку ПДн (номер телефона)"
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-local",
+   "note": "нет локализации"
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-protect",
+   "note": "нет мер защиты ПДн"
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-retention",
+   "note": "нет сроков хранения ПДн"
+  },
+  {
+   "req_id": "DOC",
+   "key": "115-aml",
+   "note": "нет ПОД/ФТ"
+  },
+  {
+   "req_id": "DOC",
+   "key": "115-lists",
+   "note": "нет проверки по перечням"
+  },
+  {
+   "req_id": "DOC",
+   "key": "161-dispute",
+   "note": "нет оспаривания операций"
+  },
+  {
+   "req_id": "DOC",
+   "key": "683-integrity",
+   "note": "нет контроля целостности сообщений (MD5 не годится)"
+  },
+  {
+   "req_id": "DOC",
+   "key": "683-vuln",
+   "note": "нет анализа уязвимостей ОУД4"
+  },
+  {
+   "req_id": "DOC",
+   "key": "57580-access",
+   "note": "нет ролевой модели"
+  },
+  {
+   "req_id": "DOC",
+   "key": "57580-events",
+   "note": "нет регистрации событий ИБ"
+  },
+  {
+   "req_id": "DOC",
+   "key": "57580-malware",
+   "note": "нет защиты от ВПО"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pci-mask",
+   "note": "нет маскирования PAN"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pci-transit",
+   "note": "нет TLS"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pci-mfa",
+   "note": "нет MFA для персонала"
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-tls",
+   "note": "нет TLS"
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-at-rest",
+   "note": "нет шифрования хранения"
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-rbac",
+   "note": "нет ролевой модели"
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-bruteforce",
+   "note": "нет защиты от перебора"
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-owasp",
+   "note": "нет требований OWASP"
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-rto",
+   "note": "нет RTO/RPO"
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-monitoring",
+   "note": "нет мониторинга"
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-backup",
+   "note": "нет резервного копирования"
+  },
+  {
+   "req_id": "DOC",
+   "key": "terms-client",
+   "note": "«клиент» и «пользователь»"
+  }
+ ]
+}

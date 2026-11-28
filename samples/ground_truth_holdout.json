@@ -1,0 +1,211 @@
+{
+ "document": "tz_microloans_holdout.md",
+ "description": "ОТЛОЖЕННАЯ выборка: документ написан другими формулировками после разработки правил; разметка составлена до первого запуска системы на нём. Корректными считаются ФТ-1, ФТ-5, ФТ-9, НФТ-1, НФТ-2, НФТ-5, ИБ-1, ИБ-3, ИБ-4.",
+ "items": [
+  {
+   "req_id": "ФТ-2",
+   "criterion": "Непротиворечивость",
+   "note": "5 мин vs 15 мин (ФТ-6)"
+  },
+  {
+   "req_id": "ФТ-6",
+   "criterion": "Непротиворечивость",
+   "note": "15 мин vs 5 мин"
+  },
+  {
+   "req_id": "ФТ-3",
+   "criterion": "Соответствие регуляторике",
+   "note": "нет согласия заёмщика на запрос в БКИ (218-ФЗ)"
+  },
+  {
+   "req_id": "ФТ-4",
+   "criterion": "Непротиворечивость",
+   "note": "30 000 vs 50 000 (ФТ-8)"
+  },
+  {
+   "req_id": "ФТ-8",
+   "criterion": "Непротиворечивость",
+   "note": "50 000 vs 30 000"
+  },
+  {
+   "req_id": "ФТ-7",
+   "criterion": "Однозначность",
+   "note": "«оперативно», канал не указан"
+  },
+  {
+   "req_id": "ФТ-7",
+   "criterion": "Проверяемость",
+   "note": "нет срока"
+  },
+  {
+   "req_id": "ФТ-10",
+   "criterion": "Информационная безопасность",
+   "note": "хранение CVC"
+  },
+  {
+   "req_id": "ФТ-11",
+   "criterion": "Информационная безопасность",
+   "note": "PAN без маскирования"
+  },
+  {
+   "req_id": "ФТ-12",
+   "criterion": "Полнота",
+   "note": "«будет определена позже»"
+  },
+  {
+   "text": "пролонгации",
+   "criterion": "Трассируемость",
+   "note": "ссылка на несуществующий ФТ-20, нет ID"
+  },
+  {
+   "req_id": "НФТ-3",
+   "criterion": "Соответствие регуляторике",
+   "note": "ПДн за рубежом — нарушение ч. 5 ст. 18 152-ФЗ"
+  },
+  {
+   "req_id": "НФТ-4",
+   "criterion": "Информационная безопасность",
+   "note": "TLS 1.0"
+  },
+  {
+   "req_id": "НФТ-6",
+   "criterion": "Однозначность",
+   "note": "«надёжным»"
+  },
+  {
+   "req_id": "НФТ-6",
+   "criterion": "Проверяемость",
+   "note": "нет метрик"
+  },
+  {
+   "req_id": "ИБ-2",
+   "criterion": "Информационная безопасность",
+   "note": "нет ограничения попыток ввода OTP"
+  },
+  {
+   "req_id": "DOC",
+   "key": "lend-overdue",
+   "note": "нет обработки просрочки"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-idempotency",
+   "note": "нет защиты от двойной выдачи"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-timeout",
+   "note": "нет обработки таймаута перечисления"
+  },
+  {
+   "req_id": "DOC",
+   "key": "pay-errors",
+   "note": "нет сценария отказа"
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-object",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-works",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-docs",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "gost-sources",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-consent",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-local",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-protect",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "152-retention",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "115-ident",
+   "note": "нет идентификации"
+  },
+  {
+   "req_id": "DOC",
+   "key": "115-aml",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "115-lists",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "pci-mask",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "pci-mfa",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-at-rest",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-owasp",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-antifraud",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "sec-session",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-latency",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-monitoring",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "nfr-scalability",
+   "note": ""
+  },
+  {
+   "req_id": "DOC",
+   "key": "terms-client",
+   "note": "«заявитель», «клиент», «заёмщик»"
+  }
+ ]
+}

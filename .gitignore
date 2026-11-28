@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+reports/
+docs/_build/node_modules/
+docs/_build/*.pdf
+docs/_build/kz_resp.json
+.~lock.*#
+~$*

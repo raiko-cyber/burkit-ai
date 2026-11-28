@@ -1,0 +1,269 @@
+{
+ "domains": [
+  {
+   "id": "payments",
+   "title": "Платежи и переводы",
+   "triggers": "перевод|платеж|\\bсбп\\b|оплат",
+   "items": [
+    {
+     "id": "pay-idempotency",
+     "name": "Идемпотентность и защита от повторного списания",
+     "pattern": "идемпотент|повторн\\w* (отправк|списан)|дублир\\w* (операц|платеж|перевод)|уникальн\\w* идентификатор\\w* (операц|запрос)",
+     "severity": "high"
+    },
+    {
+     "id": "pay-cancel",
+     "name": "Отмена / сторнирование операции",
+     "pattern": "отмен|сторн|reversal",
+     "severity": "high"
+    },
+    {
+     "id": "pay-refund",
+     "name": "Возврат средств",
+     "pattern": "возврат|refund",
+     "severity": "high"
+    },
+    {
+     "id": "pay-timeout",
+     "name": "Обработка таймаутов и неопределённых статусов",
+     "pattern": "таймаут|тайм-аут|timeout|неопредел\\w* статус|не получен\\w* ответ",
+     "severity": "high"
+    },
+    {
+     "id": "pay-status",
+     "name": "Статусная модель операции",
+     "pattern": "статус",
+     "severity": "medium"
+    },
+    {
+     "id": "pay-errors",
+     "name": "Ошибочные сценарии и коды ошибок",
+     "pattern": "код\\w* ошиб|ошибочн\\w* сценари|отказ(?!оустойчив)|отклон",
+     "severity": "medium"
+    },
+    {
+     "id": "pay-reconciliation",
+     "name": "Сверка (reconciliation) с расчётным центром / НСПК",
+     "pattern": "сверк|реконсил|reconcil",
+     "severity": "high"
+    },
+    {
+     "id": "pay-fee",
+     "name": "Расчёт и отображение комиссии",
+     "pattern": "комисси",
+     "severity": "medium"
+    },
+    {
+     "id": "pay-limits",
+     "name": "Лимиты операций",
+     "pattern": "лимит",
+     "severity": "medium"
+    },
+    {
+     "id": "pay-notify",
+     "name": "Уведомление клиента о результате операции",
+     "pattern": "уведомл|\\bpush|\\bsms\\b|\\bсмс\\b",
+     "severity": "medium"
+    }
+   ]
+  },
+  {
+   "id": "kyc",
+   "title": "Онбординг и идентификация (KYC)",
+   "triggers": "\\bkyc\\b|онбординг|открыти\\w* счет|регистрац\\w* клиент|упрощенн\\w* идентификац",
+   "items": [
+    {
+     "id": "kyc-docs",
+     "name": "Проверка документов клиента",
+     "pattern": "паспорт|документ\\w* удостовер|верификац\\w* документ",
+     "severity": "high"
+    },
+    {
+     "id": "kyc-gov",
+     "name": "Упрощённая идентификация через ЕСИА / ЕБС",
+     "pattern": "есиа|госуслуг|\\bебс\\b|биометр",
+     "severity": "medium"
+    },
+    {
+     "id": "kyc-pep",
+     "name": "Проверка ПДЛ (PEP) и санкционных списков",
+     "pattern": "\\bпдл\\b|\\bpep\\b|публичн\\w* должностн|санкц",
+     "severity": "high"
+    },
+    {
+     "id": "kyc-risk",
+     "name": "Оценка уровня риска клиента",
+     "pattern": "уров\\w* риск|риск-профил|скоринг",
+     "severity": "medium"
+    },
+    {
+     "id": "kyc-update",
+     "name": "Обновление сведений о клиенте",
+     "pattern": "обновлен\\w* (сведен|данн|анкет)",
+     "severity": "medium"
+    }
+   ]
+  },
+  {
+   "id": "lending",
+   "title": "Кредитование",
+   "triggers": "кредит(?!н\\w* организац)|займ",
+   "items": [
+    {
+     "id": "lend-psk",
+     "name": "Расчёт и отображение ПСК",
+     "pattern": "\\bпск\\b|полн\\w* стоимост\\w* кредит",
+     "severity": "high"
+    },
+    {
+     "id": "lend-schedule",
+     "name": "График платежей",
+     "pattern": "график\\w* платеж",
+     "severity": "high"
+    },
+    {
+     "id": "lend-early",
+     "name": "Досрочное погашение",
+     "pattern": "досрочн\\w* погаш",
+     "severity": "high"
+    },
+    {
+     "id": "lend-overdue",
+     "name": "Обработка просрочки",
+     "pattern": "просроч",
+     "severity": "high"
+    },
+    {
+     "id": "lend-bki",
+     "name": "Запрос и передача данных в БКИ",
+     "pattern": "\\bбки\\b|бюро кредитн",
+     "severity": "high"
+    },
+    {
+     "id": "lend-pdn",
+     "name": "Расчёт ПДН (показатель долговой нагрузки)",
+     "pattern": "\\bпдн\\b|долгов\\w* нагрузк",
+     "severity": "high"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "title": "Карточные продукты",
+   "triggers": "выпуск\\w* карт|карточн\\w* продукт|эмисси|3-?d ?secure",
+   "items": [
+    {
+     "id": "card-block",
+     "name": "Блокировка / разблокировка карты",
+     "pattern": "блокир",
+     "severity": "high"
+    },
+    {
+     "id": "card-3ds",
+     "name": "3-D Secure для интернет-платежей",
+     "pattern": "3-?d ?secure|\\b3ds\\b",
+     "severity": "high"
+    },
+    {
+     "id": "card-token",
+     "name": "Токенизация (Pay-сервисы)",
+     "pattern": "токениз",
+     "severity": "medium"
+    },
+    {
+     "id": "card-limits",
+     "name": "Лимиты по карте",
+     "pattern": "лимит",
+     "severity": "medium"
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": "Открытые / внешние API",
+   "triggers": "openapi|swagger|rest\\W?api|внешн\\w* api|публичн\\w* api|open banking|открыт\\w* api",
+   "items": [
+    {
+     "id": "api-auth",
+     "name": "Аутентификация API (OAuth 2.0 / mTLS)",
+     "pattern": "oauth|\\bmtls\\b|авторизац\\w* (api|запрос)",
+     "severity": "high"
+    },
+    {
+     "id": "api-version",
+     "name": "Версионирование API",
+     "pattern": "версионир|верси\\w* api",
+     "severity": "medium"
+    },
+    {
+     "id": "api-rate",
+     "name": "Ограничение частоты запросов (rate limiting)",
+     "pattern": "rate.?limit|ограничени\\w* частот",
+     "severity": "medium"
+    },
+    {
+     "id": "api-errors",
+     "name": "Коды ошибок и формат ответов",
+     "pattern": "код\\w* (ошиб|ответ)|http-код",
+     "severity": "medium"
+    },
+    {
+     "id": "api-docs",
+     "name": "Спецификация API (OpenAPI)",
+     "pattern": "openapi|swagger|спецификаци\\w* api",
+     "severity": "medium"
+    }
+   ]
+  }
+ ],
+ "gost_sections": [
+  {
+   "id": "gost-general",
+   "name": "Общие сведения",
+   "pattern": "общие сведения",
+   "severity": "low"
+  },
+  {
+   "id": "gost-goals",
+   "name": "Назначение и цели создания системы",
+   "pattern": "назначени|цел",
+   "severity": "medium"
+  },
+  {
+   "id": "gost-object",
+   "name": "Характеристика объекта автоматизации",
+   "pattern": "характеристик\\w* объект",
+   "severity": "low"
+  },
+  {
+   "id": "gost-requirements",
+   "name": "Требования к системе",
+   "pattern": "требовани\\w* к (системе|ас\\b)|(^|\\| )(\\d+(\\.\\d+)*\\.?\\s*)?требовани\\w*( \\||$)",
+   "severity": "medium"
+  },
+  {
+   "id": "gost-works",
+   "name": "Состав и содержание работ по созданию системы",
+   "pattern": "состав и содержание работ|этап\\w* (работ|создани)",
+   "severity": "low"
+  },
+  {
+   "id": "gost-acceptance",
+   "name": "Порядок контроля и приёмки",
+   "pattern": "порядок (контрол|прием|испытан)|приемк",
+   "severity": "medium"
+  },
+  {
+   "id": "gost-docs",
+   "name": "Требования к документированию",
+   "pattern": "документирован",
+   "severity": "low"
+  },
+  {
+   "id": "gost-sources",
+   "name": "Источники разработки",
+   "pattern": "источник\\w* разработ",
+   "severity": "low"
+  }
+ ]
+}
