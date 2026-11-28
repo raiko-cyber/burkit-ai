@@ -5,6 +5,7 @@ import datetime as dt
 import json
 from html import escape
 
+from .brand import LOGO_DATA_URI, NAME, SLOGAN
 from .models import DOC, SEVERITY_RU, AnalysisResult
 
 SEV_COLOR = {"critical": "#b42318", "high": "#dc6803", "medium": "#ca8a04", "low": "#2e7d6b"}
@@ -16,7 +17,7 @@ def to_json(res: AnalysisResult) -> str:
 
 def to_markdown(res: AnalysisResult) -> str:
     sc = res.severity_counts()
-    out = [f"# Отчёт о качестве ТЗ: {res.document.title}", "",
+    out = [f"# {NAME} · Отчёт о качестве ТЗ: {res.document.title}", "",
            f"- Источник: `{res.document.source}`",
            f"- Режим: {res.mode}",
            f"- Требований выделено: {len(res.document.requirements)}",
@@ -107,7 +108,7 @@ def to_html(res: AnalysisResult) -> str:
 
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Отчёт о качестве ТЗ — {e(res.document.title)}</title>
+<title>{NAME} · Отчёт о качестве ТЗ — {e(res.document.title)}</title><link rel="icon" href="{LOGO_DATA_URI}">
 <style>
 :root{{--bg:#f6f7f9;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--acc:#1849a9}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#0f1419;--card:#171d24;--ink:#e6e8eb;--muted:#98a2b3;--line:#2b333d;--acc:#7aa2f7}}}}
@@ -135,6 +136,8 @@ ul{{margin:0;padding-left:18px}}li.missing{{color:#b42318}}li.violated{{color:#b
 tr.na td{{opacity:.6}}.warn{{background:#fef0c7;color:#7a2e0e;padding:8px 12px;border-radius:8px;margin-top:10px}}
 @media(max-width:900px){{.grid{{grid-template-columns:1fr}}}}
 </style></head><body><div class="wrap">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><img src="{LOGO_DATA_URI}" width="44" height="44" alt="{NAME}">
+<div><b style="font-size:15px">{NAME}</b> <span class="muted small">· {SLOGAN}</span></div></div>
 <h1>Отчёт о качестве технического задания</h1>
 <div class="muted">{e(res.document.title)} · {e(res.document.source)} · {dt.datetime.now():%d.%m.%Y %H:%M} · режим: {e(res.mode)}</div>
 {warn}
@@ -166,7 +169,7 @@ tr.na td{{opacity:.6}}.warn{{background:#fef0c7;color:#7a2e0e;padding:8px 12px;b
 
 {"<h2>Отклонено агентом-критиком</h2><ul>" + rejected + "</ul>" if rejected else ""}
 
-<p class="muted small" style="margin-top:30px">Отчёт сформирован мультиагентной системой. Замечания носят рекомендательный характер;
+<p class="muted small" style="margin-top:30px">Отчёт сформирован мультиагентной системой {NAME}. Замечания носят рекомендательный характер;
 окончательное решение принимает аналитик (human-in-the-loop). База знаний НПА — демонстрационная и требует актуализации комплаенс-службой.</p>
 </div>
 <script>

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .orchestrator import Orchestrator
 from .parser import load_bytes, parse_text
+from .brand import LOGO_DATA_URI, NAME, SLOGAN
 from .report import to_html
 
 SAMPLES_DIR = Path(__file__).resolve().parent.parent / "samples"
@@ -20,13 +21,14 @@ SAMPLES = {
 BACK = ('<a href="/" style="position:fixed;top:14px;right:18px;z-index:9;background:#1849a9;color:#fff;'
         'padding:8px 14px;border-radius:8px;text-decoration:none;font:14px system-ui">← Новая проверка</a>')
 
-PAGE = """<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>AI-проверка ТЗ</title>
+PAGE = """<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Burkit AI — проверка качества ТЗ</title><link rel="icon" href="__LOGO__">
 <style>body{font:15px/1.5 system-ui,Segoe UI,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#1d2433}
 h1{font-size:24px}.card{border:1px solid #e4e7ec;border-radius:12px;padding:20px;margin:16px 0}
 textarea{width:100%;height:220px;font:13px monospace;border:1px solid #d0d5dd;border-radius:8px;padding:8px}
 button{background:#1849a9;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer}
 button.sec{background:#f2f4f7;color:#1d2433}.muted{color:#667085}#st{margin-left:10px}</style></head><body>
-<h1>Проверка качества ТЗ мультиагентной системой</h1>
+<div style="display:flex;align-items:center;gap:14px"><img src="__LOGO__" width="56" height="56" alt="Burkit AI">
+<div><h1 style="margin:0">Burkit AI</h1><div class="muted">зоркий взгляд на каждое требование · проверка качества ТЗ в финтехе</div></div></div>
 <p class="muted">Агенты: лингвистический, полноты, непротиворечивости, compliance (законы РФ и Казахстана, PCI DSS), ИБ и NFR,
 тестируемости, трассируемости и агент-критик.</p>
 <div class="card">
@@ -65,7 +67,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             opts = "".join(f'<option value="{k}">{t}</option>' for k, (t, _) in SAMPLES.items())
-            self._send(200, PAGE.replace("__OPTIONS__", opts).encode("utf-8"), "text/html; charset=utf-8")
+            page = PAGE.replace("__OPTIONS__", opts).replace("__LOGO__", LOGO_DATA_URI)
+            self._send(200, page.encode("utf-8"), "text/html; charset=utf-8")
         else:
             self._send(404, b"not found", "text/plain")
 
@@ -101,6 +104,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def serve(host="127.0.0.1", port=8765):
     srv = ThreadingHTTPServer((host, port), Handler)
+    print(f"{NAME} — {SLOGAN}")
     print(f"Веб-интерфейс: http://{host}:{port}  (Ctrl+C — остановить)")
     try:
         srv.serve_forever()

@@ -7,3 +7,6 @@ docs/_build/*.pdf
 docs/_build/kz_resp.json
 .~lock.*#
 ~$*
+docs/Глава_2_AI-агенты_проверка_ТЗ.docx
+docs/Презентация_AI-агенты_ТЗ_финтех.pptx
+docs/_build/logo_small.png

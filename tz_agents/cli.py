@@ -17,7 +17,7 @@ def _utf8():
 
 def main(argv=None):
     _utf8()
-    ap = argparse.ArgumentParser(prog="tz_agents", description="AI-агенты для проверки качества ТЗ (финтех)")
+    ap = argparse.ArgumentParser(prog="tz_agents", description="Burkit AI — AI-агенты для проверки качества ТЗ в финтехе")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     a = sub.add_parser("analyze", help="проанализировать ТЗ")

@@ -34,7 +34,7 @@ function iconFile(name) {
     objects: [
       { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.85,
         fontFace: THEME.headFontFace, fontSize: 32, bold: true, color: C.text1, valign: "middle", margin: 0 }, text: "" } },
-      { text: { text: "Қайранбекова Р. · AI-агенты для проверки качества ТЗ в финтехе",
+      { text: { text: "Қайранбекова Р. · Burkit AI — проверка качества ТЗ в финтехе",
         options: { x: 0.6, y: 7.0, w: 8, h: 0.3, fontSize: 10, color: C.accent5, margin: 0 } } },
     ],
     slideNumber: { x: 12.2, y: 7.0, w: 0.5, h: 0.3, fontSize: 10, color: C.accent5, align: "right" } });
@@ -57,22 +57,24 @@ function iconFile(name) {
   let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Введение" });
   T(s, "[Тип работы: курсовая работа / ВКР / статья]", { x: 0.8, y: 0.6, w: 8, h: 0.4, fontSize: 14, color: C.accent2, bold: true });
   s.addText("Применение AI-агентов для анализа и проверки качества технических заданий в сфере финтеха", { placeholder: "title" });
-  badge(s, "robot", 11.5, 0.45, 1.0, C.accent1);
+  s.addImage({ path: __dirname + "/../burkit-logo.png", x: 11.25, y: 0.45, w: 1.45, h: 1.45, objectName: "burkit-logo", altText: "Логотип Burkit AI: голова беркута" });
+  T(s, [{ text: "Burkit AI", options: { bold: true, color: C.accent2 } }, { text: "  —  зоркий взгляд на каждое требование", options: { color: C.accent6, italic: true } }],
+    { x: 0.8, y: 3.7, w: 11.5, h: 0.45, fontSize: 20 });
   T(s, [
     { text: "Выполнила: ", options: { color: C.accent6 } },
     { text: "Қайранбекова Райхан Саматкызы", options: { bold: true, color: C.background1, breakLine: true } },
     { text: "студентка 1 курса, группа 6105-26қ1(17), бакалавриат", options: { color: C.background1, breakLine: true } },
     { text: "Научный руководитель: ", options: { color: C.accent6 } },
     { text: "[ФИО, должность, учёная степень]", options: { color: C.background1 } },
-  ], { x: 0.8, y: 4.0, w: 7.6, h: 1.4, fontSize: 18, paraSpaceAfter: 4 });
+  ], { x: 0.8, y: 4.45, w: 7.6, h: 1.4, fontSize: 18, paraSpaceAfter: 4 });
   T(s, [
     { text: "Университет имени Жумабека Ахметулы Ташенева", options: { bold: true, breakLine: true } },
     { text: "Факультет «Жасанды интеллект және инновация»", options: { breakLine: true } },
     { text: "Кафедра [название кафедры]", options: { breakLine: true } },
     { text: "Бағдарламалық қамтамасыз ету инженериясы (Инженерия ПО)", options: { breakLine: true } },
     { text: "Шымкент, 2026" },
-  ], { x: 8.6, y: 4.0, w: 4.1, h: 2.4, fontSize: 14, color: C.accent6, paraSpaceAfter: 2 });
-  s.addNotes("Здравствуйте! Меня зовут Райхан Қайранбекова, я студентка первого курса направления «Инженерия программного обеспечения». Тема моей работы — применение AI-агентов для анализа и проверки качества технических заданий в сфере финтеха.");
+  ], { x: 8.6, y: 4.45, w: 4.1, h: 2.4, fontSize: 14, color: C.accent6, paraSpaceAfter: 2 });
+  s.addNotes("Здравствуйте! Меня зовут Райхан Қайранбекова, я студентка первого курса направления «Инженерия программного обеспечения». Тема моей работы — применение AI-агентов для анализа и проверки качества технических заданий в сфере финтеха. Свою систему я назвала Burkit AI — от казахского «бүркіт», беркут. Беркут — символ Казахстана, он видит добычу с огромной высоты. Так и моя система замечает ошибки в ТЗ, которые человек легко пропускает.");
 
   // ---------- 2. Об авторе ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Введение" });
@@ -158,7 +160,7 @@ function iconFile(name) {
 
   // ---------- 6. Архитектура ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Решение" });
-  s.addText("Архитектура мультиагентной системы", { placeholder: "title" });
+  s.addText("Архитектура Burkit AI", { placeholder: "title" });
   const flow = [["file", "ТЗ", ".md .docx .pdf"], ["search", "Парсер", "требования + ID"], ["cubes", "Оркестратор", "параллельный запуск"]];
   flow.forEach(([k, h, t], i) => {
     const x = 0.6 + i * 1.95;
@@ -211,7 +213,7 @@ function iconFile(name) {
 
   // ---------- 8. Демонстрация ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Решение" });
-  s.addText("Результат работы: интерактивный отчёт", { placeholder: "title" });
+  s.addText("Burkit AI в работе: интерактивный отчёт", { placeholder: "title" });
   s.addImage({ path: process.argv[4], x: 0.6, y: 1.4, w: 7.92, h: 5.5, objectName: "report-screenshot",
     altText: "Скриншот HTML-отчёта системы: индекс качества 25, оценки по критериям, таблица агентов" });
   const demo = [["25 / 100", "индекс качества — «требуется существенная переработка»"],
@@ -358,12 +360,16 @@ function iconFile(name) {
   s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Итоги" });
   s.addText("Спасибо за внимание!", { placeholder: "title", y: 1.4, h: 1.0 });
   T(s, "Готова ответить на ваши вопросы", { x: 0.8, y: 2.5, w: 11, h: 0.6, fontSize: 24, color: C.accent2 });
-  badge(s, "globe", 0.8, 4.3, 0.75, C.accent1);
-  T(s, "raiko-cyber.github.io/portfolio", { x: 1.8, y: 4.3, w: 8, h: 0.75, fontSize: 20, color: C.background1, valign: "middle",
+  s.addImage({ path: __dirname + "/../burkit-logo.png", x: 10.9, y: 1.2, w: 1.8, h: 1.8, objectName: "burkit-logo-end", altText: "Логотип Burkit AI" });
+  badge(s, "code", 0.8, 3.45, 0.75, C.accent1);
+  T(s, "github.com/raiko-cyber/burkit-ai", { x: 1.8, y: 3.45, w: 8, h: 0.75, fontSize: 20, color: C.background1, valign: "middle",
+    hyperlink: { url: "https://github.com/raiko-cyber/burkit-ai" } });
+  badge(s, "globe", 0.8, 4.4, 0.75, C.accent1);
+  T(s, "raiko-cyber.github.io/portfolio", { x: 1.8, y: 4.4, w: 8, h: 0.75, fontSize: 20, color: C.background1, valign: "middle",
     hyperlink: { url: "https://raiko-cyber.github.io/portfolio" } });
-  badge(s, "code", 0.8, 5.3, 0.75, C.accent1);
-  T(s, "Проект: Python · 7 агентов · законы РФ и РК · Gemini / Claude · 18 автотестов", { x: 1.8, y: 5.3, w: 10, h: 0.75, fontSize: 20, color: C.background1, valign: "middle" });
-  s.addNotes("Спасибо за внимание! Готова ответить на вопросы. Могу показать работу системы вживую.");
+  badge(s, "robot", 0.8, 5.35, 0.75, C.accent1);
+  T(s, "Burkit AI: Python · 7 агентов · законы РФ и РК · Gemini / Claude · 18 автотестов", { x: 1.8, y: 5.35, w: 10, h: 0.75, fontSize: 20, color: C.background1, valign: "middle" });
+  s.addNotes("Спасибо за внимание! Код Burkit AI открыт на GitHub. Готова ответить на вопросы и показать работу системы вживую.");
 
   await pres.writeFile({ fileName: process.argv[2] });
   await applyTheme(process.argv[2], THEME);
