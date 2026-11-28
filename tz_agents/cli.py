@@ -32,6 +32,7 @@ def main(argv=None):
     a.add_argument("--agents", default=None, help="список агентов через запятую")
     a.add_argument("--jurisdiction", default="auto", choices=["auto", "ru", "kz", "all"],
                    help="законодательство: auto — по признакам в тексте (тенге/РК или рубли/РФ)")
+    a.add_argument("--answers", default=None, help="JSON-файл с ответами на уточняющие вопросы {\"Q-XXXXXX\": \"ответ\"}")
     a.add_argument("--fail-under", type=int, default=None, help="код выхода 1, если индекс ниже порога (для CI)")
 
     e = sub.add_parser("evaluate", help="оценить систему на эталонной разметке (P/R/F1)")
@@ -55,7 +56,8 @@ def main(argv=None):
         doc = parse_file(args.file)
         agents = args.agents.split(",") if args.agents else None
         res = Orchestrator(use_llm=args.llm, model=args.model, effort=args.effort, agents=agents, provider=args.provider,
-                           jurisdiction=args.jurisdiction).run(doc)
+                           jurisdiction=args.jurisdiction).run(
+            doc, answers=json.loads(Path(args.answers).read_text(encoding="utf-8")) if args.answers else None)
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
         stem = Path(args.file).stem
@@ -74,6 +76,7 @@ def main(argv=None):
               f"(крит. {sc['critical']}, выс. {sc['high']}, сред. {sc['medium']}, низ. {sc['low']})")
         print(f"Юрисдикция: {', '.join(res.jurisdiction) or '—'}")
         print(f"Индекс качества: {res.score}/100 — {res.grade}")
+        print(f"Уточняющих вопросов заказчику: {len(res.questions)}" + (f"; закрыто ответами: {len(res.resolved)}" if res.resolved else ""))
         print("Отчёты:", *written, sep="\n  ")
         if args.fail_under is not None and res.score < args.fail_under:
             sys.exit(1)

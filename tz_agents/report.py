@@ -44,13 +44,51 @@ def to_markdown(res: AnalysisResult) -> str:
         for c in row["controls"]:
             mark = {"covered": "✅", "missing": "❌", "violated": "⛔"}[c["status"]]
             out.append(f"  - {mark} {c['name']} ({c['clause']})")
+    if res.questions:
+        out += ["", "## Уточняющие вопросы заказчику (протокол уточнений)", ""]
+        for i, q in enumerate(res.questions, 1):
+            where = "Документ" if q.req_id == DOC else q.req_id
+            out.append(f"{i}. **[{where} · {SEVERITY_RU[q.severity]}]** {q.question}")
+            out.append(f"   - Варианты: " + " / ".join(q.options))
+            out.append(f"   - Ответ заказчика: {q.answer or '_______________'}")
     out += ["", "## Критерии приёмки (Given / When / Then)", ""]
     for a in res.acceptance:
         out.append(f"- **{a.req_id}** — *Дано:* {a.given}; *Когда:* {a.when}; *Тогда:* {a.then}")
     return "\n".join(out) + "\n"
 
 
-def to_html(res: AnalysisResult) -> str:
+def _questions_html(res: AnalysisResult, interactive: bool) -> str:
+    e = lambda s: escape(str(s or ""))
+    if not res.questions:
+        return ""
+    rows = []
+    for i, q in enumerate(res.questions, 1):
+        where = "Документ" if q.req_id == DOC else q.req_id
+        badge = f'<span class="sev" style="background:{SEV_COLOR[q.severity]}">{SEVERITY_RU[q.severity]}</span>'
+        src = ' <span class="muted small">· LLM</span>' if q.source == "llm" else ""
+        if q.answer:
+            src += ' <span class="sev" style="background:#2e7d6b">✅ отвечено</span>'
+        if interactive:
+            opts = "".join(
+                f'<label class="opt"><input type="radio" name="{e(q.id)}" value="{e(o)}"> {e(o)}</label>' for o in q.options)
+            ctrl = (f'<div class="opts">{opts}</div>'
+                    f'<input class="own" data-q="{e(q.id)}" placeholder="или свой ответ…" value="{e(q.answer)}">')
+        elif q.answer:
+            ctrl = f'<div class="ans">✅ Ответ заказчика: {e(q.answer)}</div>'
+        else:
+            ctrl = '<div class="opts">' + "".join(f'<span class="chip">{e(o)}</span>' for o in q.options) + "</div>"
+        rows.append(f'<div class="q" data-qid="{e(q.id)}"><div class="qh"><b>{i}. {e(where)}</b> {badge}{src}'
+                    f' <span class="muted small">· {e(q.criterion)}</span></div>'
+                    f'<div class="qt">{e(q.question)}</div><div class="muted small">Зачем: {e(q.why)}</div>{ctrl}</div>')
+    btn = ('<div class="qbar"><button onclick="sendAnswers()">Отправить ответы и перепроверить ТЗ</button>'
+           ' <span id="qst" class="muted"></span></div>') if interactive else ""
+    return ("<h2>Уточняющие вопросы заказчику</h2>"
+            f'<p class="muted">Агент уточняющих вопросов сформулировал {len(res.questions)} вопросов по найденным дефектам'
+            + (" — выберите вариант или напишите свой ответ; после перепроверки закрытые дефекты уйдут из отчёта, а индекс пересчитается." if interactive else ".")
+            + "</p>" + btn + "".join(rows) + btn)
+
+
+def to_html(res: AnalysisResult, interactive: dict | None = None) -> str:
     e = lambda s: escape(str(s or ""))
     sc = res.severity_counts()
     score_color = "#2e7d6b" if res.score >= 85 else "#ca8a04" if res.score >= 65 else "#b42318"
@@ -102,6 +140,17 @@ def to_html(res: AnalysisResult) -> str:
     rejected = "".join(f'<li><b>{e(f.req_id)}</b> · {e(f.criterion)} · {e(f.message)} '
                        f'<span class="muted">— {e(f.critic_note)}</span></li>' for f in res.rejected)
     crit_opts = "".join(f'<option>{e(c)}</option>' for c in res.criterion_scores)
+    questions_html = _questions_html(res, interactive is not None)
+    delta = ""
+    if res.previous_score is not None:
+        diff = res.score - res.previous_score
+        delta = (f'<div class="delta">После уточнений: индекс <b>{res.previous_score} → {res.score}</b> '
+                 f'({"+" if diff >= 0 else ""}{diff}), закрыто дефектов ответами заказчика: <b>{len(res.resolved)}</b></div>')
+    resolved_html = ("<h2>Закрыто уточнениями заказчика</h2><ul>" + "".join(
+        f'<li><b>{e(f.req_id)}</b> · {e(f.criterion)} · {e(f.message)} <span class="muted">— {e(f.critic_note)}</span></li>'
+        for f in res.resolved) + "</ul>") if res.resolved else ""
+    import json as _json
+    payload_js = ("<script>window.__payload=" + _json.dumps(interactive, ensure_ascii=False).replace("</", "<\\/") + ";</script>") if interactive else ""
     domains = ", ".join(res.domains) or "не определены"
     jur_names = {"RU": "РФ", "KZ": "Казахстан", "INTL": "междунар."}
     jur = ", ".join(jur_names.get(j, j) for j in res.jurisdiction) or "—"
@@ -133,14 +182,21 @@ details summary{{cursor:pointer;color:var(--acc);font-size:12px;margin-top:4px}}
 .filters{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}}
 select,input{{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}}
 ul{{margin:0;padding-left:18px}}li.missing{{color:#b42318}}li.violated{{color:#b42318;font-weight:600}}
-tr.na td{{opacity:.6}}.warn{{background:#fef0c7;color:#7a2e0e;padding:8px 12px;border-radius:8px;margin-top:10px}}
+tr.na td{{opacity:.6}}
+.q{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}}
+.qt{{margin:6px 0 4px;font-size:15px}}.opts{{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}}
+.opt,.chip{{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}}
+.opt:has(input:checked){{border-color:var(--acc);background:rgba(24,73,169,.12)}}
+.own{{margin-top:8px;width:100%;max-width:560px}}.ans{{margin-top:8px;color:#2e7d6b}}
+.qbar{{margin:12px 0}}.qbar button{{background:#1849a9;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}}
+.delta{{background:#d1fadf;color:#05603a;padding:10px 14px;border-radius:8px;margin-top:12px}}.warn{{background:#fef0c7;color:#7a2e0e;padding:8px 12px;border-radius:8px;margin-top:10px}}
 @media(max-width:900px){{.grid{{grid-template-columns:1fr}}}}
 </style></head><body><div class="wrap">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><img src="{LOGO_DATA_URI}" width="44" height="44" alt="{NAME}">
 <div><b style="font-size:15px">{NAME}</b> <span class="muted small">· {SLOGAN}</span></div></div>
 <h1>Отчёт о качестве технического задания</h1>
 <div class="muted">{e(res.document.title)} · {e(res.document.source)} · {dt.datetime.now():%d.%m.%Y %H:%M} · режим: {e(res.mode)}</div>
-{warn}
+{warn}{delta}
 <div class="grid">
  <div class="card"><div class="muted">Индекс качества</div><div class="score">{res.score}</div>
   <div><b>{e(res.grade)}</b></div>
@@ -151,6 +207,8 @@ tr.na td{{opacity:.6}}.warn{{background:#fef0c7;color:#7a2e0e;padding:8px 12px;b
   <table style="border:0"><tr><th>Агент</th><th>Правила</th><th>LLM</th><th>мс</th></tr>{agents}</table>{usage_html}</div>
 </div>
 
+{questions_html}
+
 <h2>Замечания</h2>
 <div class="filters">
  <select id="fs"><option value="">Любая важность</option><option value="critical">Критическая</option><option value="high">Высокая</option><option value="medium">Средняя</option><option value="low">Низкая</option></select>
@@ -160,6 +218,8 @@ tr.na td{{opacity:.6}}.warn{{background:#fef0c7;color:#7a2e0e;padding:8px 12px;b
 </div>
 <table id="ft"><thead><tr><th>#</th><th>Где</th><th>Критерий</th><th>Важность</th><th>Замечание</th><th>Рекомендация</th><th>Основание</th><th>Агент</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table>
+
+{resolved_html}
 
 <h2>Матрица соответствия нормативным требованиям</h2>
 <table><thead><tr><th style="width:280px">Документ</th><th>Покрытие</th><th>Контроли</th></tr></thead><tbody>{"".join(comp)}</tbody></table>
@@ -178,4 +238,13 @@ function apply(){{let n=0;document.querySelectorAll('#ft tbody tr').forEach(tr=>
  const ok=(!fs.value||tr.dataset.sev===fs.value)&&(!fc.value||tr.dataset.crit===fc.value)&&(!fq.value||tr.innerText.toLowerCase().includes(fq.value.toLowerCase()));
  tr.style.display=ok?'':'none';if(ok)n++;}});cnt.textContent='Показано: '+n;}}
 [fs,fc].forEach(x=>x.onchange=apply);fq.oninput=apply;apply();
-</script></body></html>"""
+async function sendAnswers(){{
+ const answers={{}};
+ document.querySelectorAll('.q').forEach(b=>{{const id=b.dataset.qid;const own=b.querySelector('.own');
+  const r=b.querySelector('input[type=radio]:checked');const v=(own&&own.value.trim())||(r&&r.value)||'';if(v)answers[id]=v;}});
+ if(!Object.keys(answers).length){{alert('Ответьте хотя бы на один вопрос');return;}}
+ document.querySelectorAll('#qst').forEach(x=>x.textContent=' ⏳ Перепроверяю с учётом ответов…');
+ const body=Object.assign({{}},window.__payload,{{answers,previous_score:{res.score}}});
+ const r=await fetch('/analyze',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(body)}});
+ const j=await r.json();if(j.error){{alert(j.error);return;}}document.open();document.write(j.html);document.close();window.scrollTo(0,0);}}
+</script>{payload_js}</body></html>"""

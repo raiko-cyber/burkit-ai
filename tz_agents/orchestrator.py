@@ -5,7 +5,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from . import kb
-from .agents import REGISTRY, CriticAgent
+from .agents import REGISTRY, ClarificationAgent, CriticAgent
 from .llm import LLMError, make_llm
 from .models import DOC, SEVERITY_WEIGHT, AnalysisResult, Criterion, Document
 from .rag import Retriever
@@ -44,6 +44,7 @@ class Orchestrator:
         self.agents = [REGISTRY[n](self.retriever, jurisdiction=jurisdiction) if n == "compliance"
                        else REGISTRY[n](self.retriever) for n in names]
         self.critic = CriticAgent() if critic else None
+        self.clarifier = ClarificationAgent()
         self.use_llm = use_llm
         self.workers = workers
         self.llm = None
@@ -54,7 +55,8 @@ class Orchestrator:
             except LLMError as e:
                 self.warnings.append(f"LLM-режим недоступен: {e}. Выполнен анализ только правилами.")
 
-    def run(self, doc: Document) -> AnalysisResult:
+    def run(self, doc: Document, answers: dict[str, str] | None = None,
+            previous_score: int | None = None) -> AnalysisResult:
         warnings = list(self.warnings)
         stats: dict[str, dict] = {}
         findings = []
@@ -111,6 +113,24 @@ class Orchestrator:
                                "rejected": len(rejected), "time_ms": round((time.perf_counter() - t0) * 1000, 1)}
 
         self._ground(findings)
+
+        # агент уточняющих вопросов: вопросы заказчику по найденным дефектам
+        t0 = time.perf_counter()
+        questions = self.clarifier.generate(doc, findings)
+        llm_q = 0
+        if self.llm is not None:
+            try:
+                extra = self.clarifier.llm_questions(doc, questions, self.llm)
+                llm_q = len(extra)
+                questions += extra
+            except LLMError as e:
+                warnings.append(f"Уточняющие вопросы LLM: {e}")
+        resolved = []
+        if answers:
+            findings, resolved = self.clarifier.apply_answers(questions, findings, answers)
+        stats["clarification"] = {"title": self.clarifier.title, "rules": len(questions) - llm_q, "llm": llm_q,
+                                  "time_ms": round((time.perf_counter() - t0) * 1000, 1)}
+
         score, per = compute_scores(doc, findings)
         compliance = next((a for a in self.agents if a.name == "compliance"), None)
         completeness = next((a for a in self.agents if a.name == "completeness"), None)
@@ -124,6 +144,7 @@ class Orchestrator:
             agent_stats=stats, mode=mode, warnings=warnings,
             domains=completeness.detected_domains if completeness else [],
             jurisdiction=sorted(compliance.detected) if compliance else [],
+            questions=questions, resolved=resolved, previous_score=previous_score,
         )
 
     def _ground(self, findings) -> None:

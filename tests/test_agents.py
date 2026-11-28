@@ -125,6 +125,32 @@ class TestKazakhstan(unittest.TestCase):
         self.assertTrue(has(res, "REQ-4", C.COMPLIANCE))
 
 
+class TestClarification(unittest.TestCase):
+    def test_questions_and_answers(self):
+        doc = parse_file(SAMPLE)
+        res = Orchestrator().run(doc)
+        qs = {q.req_id: q for q in res.questions}
+        self.assertIn("FR-02", qs)                       # «быстро» -> вопрос с вариантами времени
+        self.assertTrue(any("с" in o for o in qs["FR-02"].options))
+        conflict = next(q for q in res.questions if "600 000" in q.question)
+        self.assertEqual(len(conflict.refs), 2)          # один вопрос закрывает оба противоречащих требования
+        ans = {conflict.id: "600 000 ₽", qs["FR-02"].id: "не более 2 с для 95% запросов"}
+        res2 = Orchestrator().run(doc, answers=ans, previous_score=res.score)
+        closed = {(f.req_id, f.criterion) for f in res2.resolved}
+        self.assertIn(("FR-03", C.CONSISTENCY), closed)
+        self.assertIn(("FR-11", C.CONSISTENCY), closed)
+        self.assertIn(("FR-02", C.TESTABILITY), closed)  # вопрос «быстро» закрыл и неоднозначность, и проверяемость
+        self.assertGreater(res2.score, res.score)
+        html = to_html(res2, interactive={"filename": "x.md", "text": "a</script>b", "llm": False, "provider": None})
+        self.assertIn("sendAnswers", html)
+        self.assertNotIn("a</script>b", html)            # текст ТЗ безопасно встроен в страницу
+        self.assertIn("Уточняющие вопросы заказчику", to_markdown(res2))
+
+    def test_llm_questions_fake(self):
+        res = Orchestrator(use_llm=True, llm_client=FakeLLM()).run(parse_file(SAMPLE))
+        self.assertIn("clarification", res.agent_stats)
+
+
 class TestPipeline(unittest.TestCase):
     def test_sample_reports(self):
         res = Orchestrator().run(parse_file(SAMPLE))
@@ -158,6 +184,10 @@ class FakeLLM:
             payload = {"findings": [{"req_id": "FR-04", "criterion": props["findings"]["items"]["properties"]["criterion"]["enum"][0],
                                      "severity": "medium", "message": "LLM: не указан тип лимита", "quote": "лимита",
                                      "recommendation": "Укажите разовый лимит", "reference": ""}]}
+        elif "questions" in props:
+            payload = {"questions": [{"req_id": "FR-01", "criterion": "Полнота", "severity": "medium",
+                                      "question": "Нужен ли перевод в другую валюту?", "why": "валюта не указана",
+                                      "options": ["Да", "Нет"]}]}
         elif "verdicts" in props:
             payload = {"verdicts": [{"index": 0, "keep": False, "severity": "low", "comment": "ложное срабатывание"}]}
         else:

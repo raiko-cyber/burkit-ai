@@ -90,8 +90,10 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 name, text = req.get("filename", "input.md"), req.get("text", "")
             doc = parse_text(text, source=name)
-            res = Orchestrator(use_llm=bool(req.get("llm")), provider=req.get("provider")).run(doc)
-            html = to_html(res).replace("<body>", "<body>" + BACK, 1)
+            res = Orchestrator(use_llm=bool(req.get("llm")), provider=req.get("provider")).run(
+                doc, answers=req.get("answers") or None, previous_score=req.get("previous_score"))
+            payload = {"filename": name, "text": text, "llm": bool(req.get("llm")), "provider": req.get("provider")}
+            html = to_html(res, interactive=payload).replace("<body>", "<body>" + BACK, 1)
             body = json.dumps({"html": html}, ensure_ascii=False).encode("utf-8")
             self._send(200, body, "application/json; charset=utf-8")
         except Exception as e:  # отчёт об ошибке пользователю

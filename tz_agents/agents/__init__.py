@@ -6,6 +6,7 @@ from .security import SecurityNFRAgent
 from .testability import TestabilityAgent
 from .traceability import TraceabilityAgent
 from .critic import CriticAgent
+from .clarification import ClarificationAgent
 
 REGISTRY = {
     a.name: a for a in (
@@ -14,4 +15,4 @@ REGISTRY = {
     )
 }
 
-__all__ = ["REGISTRY", "CriticAgent"] + [a.__name__ for a in REGISTRY.values()]
+__all__ = ["REGISTRY", "CriticAgent", "ClarificationAgent"] + [a.__name__ for a in REGISTRY.values()]

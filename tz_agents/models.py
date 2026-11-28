@@ -89,6 +89,24 @@ class AcceptanceCriterion:
 
 
 @dataclass
+class ClarifyingQuestion:
+    """Уточняющий вопрос заказчику / владельцу продукта."""
+    id: str
+    question: str
+    why: str
+    options: list[str]
+    severity: str
+    criterion: str
+    req_id: str = DOC
+    refs: list[list[str]] = field(default_factory=list)  # [[req_id, criterion, key], ...] — какие дефекты закрывает ответ
+    source: str = "rules"
+    answer: str = ""
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass
 class AnalysisResult:
     document: Document
     findings: list[Finding]
@@ -103,6 +121,9 @@ class AnalysisResult:
     warnings: list[str] = field(default_factory=list)
     domains: list[str] = field(default_factory=list)
     jurisdiction: list[str] = field(default_factory=list)
+    questions: list[ClarifyingQuestion] = field(default_factory=list)
+    resolved: list[Finding] = field(default_factory=list)       # дефекты, закрытые ответами заказчика
+    previous_score: int | None = None
 
     def severity_counts(self) -> dict[str, int]:
         c = {s: 0 for s in SEVERITIES}
@@ -129,4 +150,7 @@ class AnalysisResult:
             "findings": [f.to_dict() for f in self.findings],
             "rejected_by_critic": [f.to_dict() for f in self.rejected],
             "acceptance_criteria": [a.to_dict() for a in self.acceptance],
+            "clarifying_questions": [q.to_dict() for q in self.questions],
+            "resolved_by_clarification": [f.to_dict() for f in self.resolved],
+            "previous_score": self.previous_score,
         }
