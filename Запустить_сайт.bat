@@ -1,12 +1,13 @@
 @echo off
-chcp 65001 >nul
-title Burkit AI — проверка ТЗ (не закрывайте это окно)
+title Burkit AI - do not close this window
 cd /d "%~dp0"
 echo.
-echo   Запускаю Burkit AI — сайт проверки ТЗ...
-echo   Сайт откроется в браузере: http://127.0.0.1:8765
-echo   Чтобы выключить сайт — закройте это окно.
+echo   Burkit AI is starting...
+echo   Site: http://127.0.0.1:8765  (the browser will open in 3 seconds)
+echo   To stop the site, close this window.
 echo.
 start "" cmd /c "timeout /t 3 >nul & start http://127.0.0.1:8765"
 python -m tz_agents web --port 8765
+echo.
+echo   The site has stopped. If you see an error above, show it to Claude.
 pause
